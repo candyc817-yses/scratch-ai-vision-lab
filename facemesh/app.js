@@ -21,7 +21,7 @@ function nav(){
  const q=($("#lesson-search").value||"").trim().toLowerCase();
  const filtered=lessons.filter(l=>(l.id+" "+l.name+" "+l.tagline+" "+l.concepts.join(" ")+" "+l.principles.join(" ")+" "+l.design.join(" ")).toLowerCase().includes(q));
  $("#lesson-nav").innerHTML=filtered.map(l=>'<a href="#lesson-'+l.id+'" data-id="'+l.id+'" '+(l.id===active?'aria-current="page"':'')+' class="'+(completed.has(l.id)?'done':'')+'"><span class="num">'+l.id+'</span><span>'+esc(l.name)+'</span></a>').join("") || '<div class="empty-state">找不到符合的專案。</div>';
- $$("#lesson-nav a").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();show(a.dataset.id);$("#sidebar").classList.remove("open");$("#menu-toggle").setAttribute("aria-expanded","false");}));
+ $$("#lesson-nav a").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();show(a.dataset.id);$("#lessons").scrollIntoView({behavior:"smooth",block:"start"});$("#sidebar").classList.remove("open");$("#menu-toggle").setAttribute("aria-expanded","false");}));
 }
 function section(title,mark,content){return '<section class="lesson-section"><h3><span class="section-mark">'+mark+'</span>'+title+'</h3>'+content+'</section>';}
 function list(items,ordered=false){const tag=ordered?"ol":"ul";return '<'+tag+'>'+items.map(x=>'<li>'+esc(x)+'</li>').join("")+'</'+tag+'>';}
