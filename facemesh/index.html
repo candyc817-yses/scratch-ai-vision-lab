@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#183a32">
+<title>Facemesh2Scratch｜九專案教師教學專區</title>
+<meta name="description" content="以 Facemesh2Scratch 九個 Scratch 專案，學習特徵點、座標運算、比例、清單、門檻、狀態機與穩定互動設計。">
+<link rel="stylesheet" href="style.css">
+<script defer src="lessons.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="topbar">
+  <a class="brand" href="#top"><span class="brand-icon">F</span><span>Facemesh<span class="brand-light">2Scratch</span><small>九專案教師教學專區</small></span></a>
+  <nav class="topnav" aria-label="主要導覽">
+    <a href="#overview">課程總覽</a><a href="#principles">共同原理</a><a href="#checklist">情境驗收</a>
+    <a class="backlink" href="../">返回 Scratch AI 影像辨識教室 ↗</a>
+  </nav>
+  <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="sidebar">課程目錄</button>
+</header>
+<div class="shell" id="top">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-intro"><span class="eyebrow">TEACHER TRAINING</span><strong>九個學習任務</strong><p>從單點定位，逐步走到動作狀態判斷。</p></div>
+    <label class="search-label" for="lesson-search">搜尋概念或專案</label>
+    <input id="lesson-search" type="search" placeholder="例如：眼距、門檻、清單…" autocomplete="off">
+    <nav id="lesson-nav" class="lesson-nav" aria-label="九個專案"></nav>
+    <div class="progress-card">
+      <div class="progress-head"><strong>學習進度</strong><span id="progress-count">0 / 9</span></div>
+      <progress id="progress" max="9" value="0"></progress>
+      <button class="text-button" id="reset-progress">重設完成紀錄</button>
+    </div>
+  </aside>
+  <main id="main">
+    <section class="hero" id="overview">
+      <div class="hero-copy">
+        <span class="eyebrow">FACEMESH × SCRATCH</span>
+        <h1>讓臉部特徵點<br><em>成為程式的輸入</em></h1>
+        <p>從 AI 估測的臉部座標出發，透過幾何運算、比例、條件與狀態管理，設計可理解、可測試、可持續修正的互動程式。</p>
+        <div class="hero-actions"><a class="button button-gold" href="#lesson-01">從 01 開始學習</a><a class="button button-ghost" href="#principles">先看共同原理</a></div>
+        <div class="hero-meta"><span>V6.1.5 教師培訓版</span><span>9 個獨立專案</span><span>繁體中文</span></div>
+      </div>
+      <div class="hero-visual" aria-label="影像、特徵點、運算與互動輸出的概念圖">
+        <div class="camera-frame"><div class="face-outline"><i class="dot d1"></i><i class="dot d2"></i><i class="dot d3"></i><i class="dot d4"></i><i class="dot d5"></i><i class="dot d6"></i><i class="dot d7"></i><i class="dot d8"></i><i class="dot d9"></i></div><span class="frame-tag">FACEMESH LANDMARKS</span></div>
+        <div class="visual-flow"><span>座標</span><b>→</b><span>運算</span><b>→</b><span>判斷</span></div>
+        <div class="visual-output"><span class="pulse"></span><strong>互動輸出</strong><small>角色・畫筆・游標・音效</small></div>
+      </div>
+    </section>
+
+    <section class="intro-section">
+      <div><span class="eyebrow">LEARNING PATH</span><h2>九個專案，三個學習階段</h2><p>依照程式概念逐步增加複雜度，不必一次讀完所有積木。</p></div>
+      <div class="phase-grid">
+        <article class="phase"><span>01–03</span><h3>座標與幾何</h3><p>特徵點定位、中點、距離、方向、縮放與偏移。</p></article>
+        <article class="phase"><span>04–05</span><h3>比例與門檻</h3><p>個人校正、尺度正規化、連續數值與條件觸發。</p></article>
+        <article class="phase"><span>06–09</span><h3>資料與狀態</h3><p>平行清單、路徑、座標轉換、計時、狀態機與視覺回饋。</p></article>
+      </div>
+    </section>
+
+    <section class="principles-section" id="principles">
+      <div class="section-title"><span class="eyebrow">SHARED PRINCIPLES</span><h2>先理解資料怎麼流動</h2><p>這九個專案不是九個影像分類模型，而是把 Facemesh 輸出的特徵點座標，轉成 Scratch 可以使用的程式資料。</p></div>
+      <div class="pipeline" aria-label="共同資料流程">
+        <div><span>01</span><strong>攝影機影像</strong><small>輸入畫面</small></div><b>→</b>
+        <div><span>02</span><strong>AI 特徵點</strong><small>估測臉部位置</small></div><b>→</b>
+        <div><span>03</span><strong>X / Y 座標</strong><small>取得點位資料</small></div><b>→</b>
+        <div><span>04</span><strong>幾何與比例</strong><small>中點・距離・門檻</small></div><b>→</b>
+        <div><span>05</span><strong>程式輸出</strong><small>角色・畫筆・游標</small></div>
+      </div>
+      <div class="principle-grid">
+        <article><span class="principle-no">A</span><h3>兩種編號不要混淆</h3><p>AI 特徵點編號（例如 34、264）與 Scratch 清單索引（例如 8、20）是不同系統。</p></article>
+        <article><span class="principle-no">B</span><h3>輸入座標不等於輸出座標</h3><p>07 先取得雙眼中點，再乘以 3.2、限制邊界，才成為舞台游標 X。</p></article>
+        <article><span class="principle-no">C</span><h3>門檻不是 AI 信心值</h3><p>0.13、0.055 等數值是 Scratch 的程式條件，必須透過測試與校正調整。</p></article>
+        <article><span class="principle-no">D</span><h3>先看資料，再除錯畫面</h3><p>依序檢查輸入資料、運算結果、條件狀態，最後才調整造型與介面。</p></article>
+      </div>
+    </section>
+
+    <section class="lesson-area" id="lessons">
+      <div class="section-title lesson-area-title"><span class="eyebrow">PROJECT LIBRARY</span><h2>選擇一個專案開始拆解</h2><p>每個專案都有原理、積木結構、流程圖、設計理由、邏輯思考、情境測試與教師引導。</p></div>
+      <div id="lesson-content" aria-live="polite"></div>
+    </section>
+
+    <section class="checklist-section" id="checklist">
+      <div class="section-title"><span class="eyebrow">TEST BEFORE TEACHING</span><h2>教師實機驗收清單</h2><p>靜態讀懂程式後，仍需在實際設備上驗證追蹤品質與互動穩定度。</p></div>
+      <div class="check-grid" id="common-checklist"></div>
+      <div class="privacy-note"><strong>影像與個資提醒</strong><p>測試紀錄建議使用代號，不需保存不必要的學生影像。若需錄影或留存影像，應依學校個資與影像使用規範辦理。</p></div>
+    </section>
+    <footer class="site-footer"><div><strong>Facemesh2Scratch｜九專案教師教學專區</strong><p>依據 Facemesh_V6.1.5 九任務 SB3 套件與教師培訓手冊整理。</p></div><a href="#top">回到頁首 ↑</a></footer>
+  </main>
+</div>
+</body>
+</html>
