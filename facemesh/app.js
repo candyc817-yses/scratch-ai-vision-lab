@@ -1,7 +1,26 @@
 "use strict";
 const lessons = window.FACEMESH_LESSONS || [];
 const $ = (s, root=document) => root.querySelector(s);
-const $$ = (s, root=document) => Array.from(root.querySelectorAll(s));
+const $ = (s, root=document) => Array.from(root.querySelectorAll(s));
+const projectFiles = {
+ "01":"01_魔法貼紙.sb3",
+ "02":"02_智慧眼鏡.sb3",
+ "03":"03_魔法帽.sb3",
+ "04":"04_微笑偵測.sb3",
+ "05":"05_魔法火焰.sb3",
+ "06":"06_動態臉譜.sb3",
+ "07":"07_無按鈕選單.sb3",
+ "08":"08_頭部動作實驗室.sb3",
+ "09":"09_頭部動作導航器.sb3"
+};
+function projectLinks(id){
+ const file=projectFiles[id];
+ if(!file) return "";
+ const path="facemesh/projects/"+encodeURIComponent(file);
+ const raw="https://raw.githubusercontent.com/candyc817-yses/scratch-ai-vision-lab/main/"+path;
+ const blob="https://github.com/candyc817-yses/scratch-ai-vision-lab/blob/main/"+path;
+ return '<div class="project-actions"><a class="button project-download" href="'+raw+'" download="'+esc(file)+'">下載 Scratch 專案（SB3）</a><a class="button project-source" href="'+blob+'" target="_blank" rel="noopener">在 GitHub 查看檔案</a></div>';
+}
 const commonChecks = [
 "人臉進入畫面：是否能正確取得資料並顯示角色？",
 "人臉離開畫面：是否隱藏角色、停止使用舊座標或重設動作狀態？",
@@ -32,7 +51,7 @@ function show(id){
  const l=lessons.find(x=>x.id===id); if(!l)return; active=id;
  const idx=lessons.indexOf(l);
  $("#lesson-content").innerHTML='<div class="lesson-tabs" role="tablist" aria-label="選擇專案">'+lessons.map(x=>'<button class="lesson-tab" role="tab" aria-selected="'+(x.id===id)+'" data-tab="'+x.id+'">'+x.id+' '+esc(x.name)+'</button>').join("")+'</div>'+
- '<article class="lesson-panel" id="lesson-'+l.id+'"><header class="lesson-head"><div class="lesson-kicker">'+l.id+' / 09　·　'+esc(l.phase)+'</div><h2>'+esc(l.name)+'</h2><p>'+esc(l.tagline)+'</p><div class="lesson-head-meta">'+l.concepts.map(c=>'<span class="chip">'+esc(c)+'</span>').join("")+(l.sourceFile?'<span class="chip">修改版 SB3：'+esc(l.sourceFile)+'</span>':'')+'</div></header><div class="lesson-body"><div class="lesson-grid"><div>'+
+ '<article class="lesson-panel" id="lesson-'+l.id+'"><header class="lesson-head"><div class="lesson-kicker">'+l.id+' / 09　·　'+esc(l.phase)+'</div><h2>'+esc(l.name)+'</h2><p>'+esc(l.tagline)+'</p><div class="lesson-head-meta">'+l.concepts.map(c=>'<span class="chip">'+esc(c)+'</span>').join("")+(l.sourceFile?'<span class="chip">修改版 SB3：'+esc(l.sourceFile)+'</span>':'')+'</div>'+projectLinks(l.id)+'</header><div class="lesson-body"><div class="lesson-grid"><div>'+
  section("教學定位","01",'<p>'+esc(l.purpose)+'</p><p style="margin-top:.7rem"><strong>使用資料／操作：</strong>'+esc(l.data)+'</p>')+
  section("原理說明","02",list(l.principles)+'<div class="formula"><strong>核心公式</strong><br>'+esc(l.formula)+'</div>')+
  section("核心積木結構","03",renderBlocks(l.blocks))+
