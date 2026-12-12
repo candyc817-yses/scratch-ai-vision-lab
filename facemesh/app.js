@@ -32,7 +32,7 @@ function show(id){
  const l=lessons.find(x=>x.id===id); if(!l)return; active=id;
  const idx=lessons.indexOf(l);
  $("#lesson-content").innerHTML='<div class="lesson-tabs" role="tablist" aria-label="選擇專案">'+lessons.map(x=>'<button class="lesson-tab" role="tab" aria-selected="'+(x.id===id)+'" data-tab="'+x.id+'">'+x.id+' '+esc(x.name)+'</button>').join("")+'</div>'+
- '<article class="lesson-panel" id="lesson-'+l.id+'"><header class="lesson-head"><div class="lesson-kicker">'+l.id+' / 09　·　'+esc(l.phase)+'</div><h2>'+esc(l.name)+'</h2><p>'+esc(l.tagline)+'</p><div class="lesson-head-meta">'+l.concepts.map(c=>'<span class="chip">'+esc(c)+'</span>').join("")+'</div></header><div class="lesson-body"><div class="lesson-grid"><div>'+
+ '<article class="lesson-panel" id="lesson-'+l.id+'"><header class="lesson-head"><div class="lesson-kicker">'+l.id+' / 09　·　'+esc(l.phase)+'</div><h2>'+esc(l.name)+'</h2><p>'+esc(l.tagline)+'</p><div class="lesson-head-meta">'+l.concepts.map(c=>'<span class="chip">'+esc(c)+'</span>').join("")+(l.sourceFile?'<span class="chip">修改版 SB3：'+esc(l.sourceFile)+'</span>':'')+'</div></header><div class="lesson-body"><div class="lesson-grid"><div>'+
  section("教學定位","01",'<p>'+esc(l.purpose)+'</p><p style="margin-top:.7rem"><strong>使用資料／操作：</strong>'+esc(l.data)+'</p>')+
  section("原理說明","02",list(l.principles)+'<div class="formula"><strong>核心公式</strong><br>'+esc(l.formula)+'</div>')+
  section("核心積木結構","03",renderBlocks(l.blocks))+
@@ -44,7 +44,7 @@ function show(id){
  section("教師示範順序","08",'<p>'+esc(l.teach)+'</p>')+
  section("引導提問","09",'<div class="question-list">'+l.questions.map((q,i)=>'<div class="question">'+(i+1)+'. '+esc(q)+'</div>').join("")+'</div>')+
  section("限制與教學提醒","10",'<p>'+esc(l.limits)+'</p>')+
- '</div></div><p class="source-note">內容依據 Facemesh_V6.1.5《九個專案完整教學手冊・教師培訓版》整理。程式參數與操作規則以該版本為準；攝影機追蹤穩定度仍須實機驗證。</p></div><footer class="lesson-footer"><label class="complete-label"><input type="checkbox" id="complete-'+l.id+'" '+(completed.has(id)?"checked":"")+'> 我已完成閱讀與實作驗收</label><button class="button next" id="next-lesson">'+(idx===lessons.length-1?"回到第一個專案":"下一個專案 →")+'</button></footer></article>';
+ '</div></div><p class="source-note">教學內容已依本次提供的修改版 SB3 重新核對。${l.sourceFile? "程式檔："+esc(l.sourceFile)+"；" : ""}${l.revisionNote? esc(l.revisionNote)+"。" : ""}攝影機追蹤穩定度仍須實機驗證。</p></div><footer class="lesson-footer"><label class="complete-label"><input type="checkbox" id="complete-'+l.id+'" '+(completed.has(id)?"checked":"")+'> 我已完成閱讀與實作驗收</label><button class="button next" id="next-lesson">'+(idx===lessons.length-1?"回到第一個專案":"下一個專案 →")+'</button></footer></article>';
  $$("#lesson-content [data-tab]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.tab)));
  $("#complete-"+id).addEventListener("change",e=>{if(e.target.checked)completed.add(id);else completed.delete(id);saveProgress();nav();});
  $("#next-lesson").addEventListener("click",()=>{const next=lessons[(idx+1)%lessons.length];show(next.id);$("#lesson-"+next.id).scrollIntoView({behavior:"smooth",block:"start"});});
