@@ -44,7 +44,7 @@ function show(id){
  section("教師示範順序","08",'<p>'+esc(l.teach)+'</p>')+
  section("引導提問","09",'<div class="question-list">'+l.questions.map((q,i)=>'<div class="question">'+(i+1)+'. '+esc(q)+'</div>').join("")+'</div>')+
  section("限制與教學提醒","10",'<p>'+esc(l.limits)+'</p>')+
- '</div></div><p class="source-note">教學內容已依本次提供的修改版 SB3 重新核對。${l.sourceFile? "程式檔："+esc(l.sourceFile)+"；" : ""}${l.revisionNote? esc(l.revisionNote)+"。" : ""}攝影機追蹤穩定度仍須實機驗證。</p></div><footer class="lesson-footer"><label class="complete-label"><input type="checkbox" id="complete-'+l.id+'" '+(completed.has(id)?"checked":"")+'> 我已完成閱讀與實作驗收</label><button class="button next" id="next-lesson">'+(idx===lessons.length-1?"回到第一個專案":"下一個專案 →")+'</button></footer></article>';
+ '</div></div><p class="source-note">教學內容已依本次提供的修改版 SB3 重新核對。'+(l.sourceFile?'程式檔：'+esc(l.sourceFile)+'；':'')+(l.revisionNote?esc(l.revisionNote)+'。':'')+'</p></div><footer class="lesson-footer"><label class="complete-label"><input type="checkbox" id="complete-'+l.id+'" '+(completed.has(id)?"checked":"")+'> 我已完成閱讀與實作驗收</label><button class="button next" id="next-lesson">'+(idx===lessons.length-1?"回到第一個專案":"下一個專案 →")+'</button></footer></article>';
  $$("#lesson-content [data-tab]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.tab)));
  $("#complete-"+id).addEventListener("change",e=>{if(e.target.checked)completed.add(id);else completed.delete(id);saveProgress();nav();});
  $("#next-lesson").addEventListener("click",()=>{const next=lessons[(idx+1)%lessons.length];show(next.id);$("#lesson-"+next.id).scrollIntoView({behavior:"smooth",block:"start"});});
