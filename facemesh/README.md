@@ -17,9 +17,9 @@
 GitHub Pages：`https://candyc817-yses.github.io/scratch-ai-vision-lab/facemesh/`
 
 ## 修改版 SB3 原始程式
-預定放置位置：`facemesh/projects/`
+九個專案均已上傳至 `facemesh/projects/`。各專案教學頁面提供對應的「下載 Scratch 專案（SB3）」及「在 GitHub 查看檔案」連結，檔名與專案編號一致。
 
-網站已核對各專案的特徵點、清單索引、公式、校正方式、按鍵操作、狀態流程與觀察變數。SB3 二進位檔目前尚待上傳至 `facemesh/projects/`；上傳完成後即可加入個別下載連結。
+網站已核對各專案的特徵點、清單索引、公式、校正方式、按鍵操作、狀態流程與觀察變數。
 
 ## 教材說明
 積木結構與流程圖為依 SB3 程式邏輯整理的教學示意圖，不是 Scratch 編輯器原始截圖。門檻與比例是程式參數，不代表 AI 模型信心值或通用人體標準。攝影機追蹤與互動穩定性仍需實機驗證。
